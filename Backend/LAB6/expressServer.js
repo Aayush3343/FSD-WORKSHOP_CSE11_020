@@ -1,7 +1,9 @@
 import express from "express";
-//import dotenv from "dotenv";
-//import cors from "cors";
-//dotenv.config();
+import dotenv from "dotenv";
+import cors from "cors";
+import connectDB from "./db.js";
+dotenv.config();
+connectDB();
 
 const app =express();
 app.use(express.json());
@@ -31,8 +33,6 @@ const userData=[
         phone: "7829326087",
         email: "Aayush@gmail.com"
     }
-
-    
 ];
 app.get("/",(req,res)=>{
     res.status(200).json({
@@ -68,13 +68,29 @@ app.post("/create",(req,res)=>{
         console.log("error",err.message);
     }
 });
-
-
 // app.get("/registered",(req,res)=>{
 //     res.status(200).json({
 //         message:"welcome to express server ",
 //     });
 // });
+app.put("/edit/:id", (req,res) => {
+    try {
+        const id = req.params.id;
+        const {name, email} = req.body;
+        const index = userData.findIndex((u) => u.id == id);
+        if(user == -1) {
+            return res.status(400).json({message: "user not found"})
+        }
+        userData[index] = {
+            id,
+            name,
+            email,
+        };
+        return res.status(200).json({message: "user updated successfull"})
+    }catch (err){
+        console.error("error:",err.message);
+    }
+});
 app.get("/user/:id", (req, res) => {
 try{
     const id = req.params.id;
@@ -88,15 +104,22 @@ try{
 }
 });
 
-// app.get("/edit/:id",(req,res)=>{
+// 
+//app.get("/edit/:id",(req,res)=>{
 //     res.status(200).json({
 //         message:"welcome to express server ",
 //     });
 // });
+const startServer = async () => {
+    try {
+        await connectDB();
 
+        app.listen(port, () => {
+            console.log(`Server is running on port ${port}`);
+        });
+    } catch (error) {
+        console.error("Failed to start server:", error.message);
+    }
+};
 
-
-
-app.listen(port,()=>{
-    console.log(`server is running on port ${port}`);
-});
+startServer();

@@ -99,7 +99,26 @@ const server = http.createServer((req, res) => {
             }));
         });
     }
+   else if (url.startsWith("/delete/") && method === "DELETE") {
 
+    const id = url.split("/")[2];
+
+    const index = users.findIndex((u) => u.id == id);
+
+    if (index == -1) {
+        return res.end("Element not found");
+    }
+
+    users.splice(index, 1);
+
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/json");
+
+    res.end(JSON.stringify({
+        message: "User deleted successfully",
+        users: users
+    }));
+  }
     else {
 
         res.statusCode = 404;
@@ -108,6 +127,8 @@ const server = http.createServer((req, res) => {
         res.end("Route not found");
     }
 });
+
+
 
 server.listen(port, () => {
     console.log(`Server is running on port ${port}`);
