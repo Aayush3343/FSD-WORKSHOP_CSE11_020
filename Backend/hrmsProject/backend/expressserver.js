@@ -1,7 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
-import cors from "cors"
-import mongoose from "mongoose"
+import connectDB from "./config/db.js";
 dotenv.config();
 
 const app=express();
@@ -19,6 +18,8 @@ app.get("/",(req,res)=>{
     }
 });
 
-app.listen(port,()=>{
-    console.log(`server is running on http://localhost:${port}`);
+connectDB().then(()=>{
+    app.listen(port,()=>{
+        console.log(`server is running on http://localhost:${port}`);
+    });
 });
