@@ -133,10 +133,6 @@ router.put("/:id/cancel", async (req, res) => {
         booking.bookingStatus = "cancelled";
         await booking.save();
         res.status(200).json({ message: "booking cancelled successfully", booking });
-    } catch (err) {
-        console.log("error", err.message);
-        res.status(500).json({ message: "Internal server error" });
-    }
-});
+
 
 export default router;
